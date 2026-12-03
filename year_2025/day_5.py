@@ -1,6 +1,6 @@
-def part_1(data):
+def part_1(data: list[str]) -> int:
     range_mode = True
-    fresh_ids = []
+    fresh_ids: list[tuple[int, int]] = []
     count = 0
     for line in data:
         if len(line) == 0:
@@ -18,8 +18,8 @@ def part_1(data):
     return count
 
 
-def part_2(data):
-    fresh_ids = []
+def part_2(data: list[str]) -> int:
+    fresh_ids: list[list[int]] = []
     for line in data:
         if len(line) == 0:
             break
@@ -46,5 +46,5 @@ def part_2(data):
     return count
 
 
-def solve(data):
+def solve(data: list[str]) -> tuple[int, int]:
     return part_1(data), part_2(data)
