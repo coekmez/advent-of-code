@@ -2,6 +2,7 @@ import argparse
 import importlib
 import os
 
+from datetime import datetime
 YEARS = ["2023", "2025", "2026"]
 
 if __name__ == "__main__":
@@ -22,10 +23,14 @@ if __name__ == "__main__":
                 data = f.read().splitlines()
             # solve
             print(f"Results for Day {i}")
-            sol_1, sol_2 = curr_day.solve(data)
+            t_0 = datetime.now().microsecond
+            sol_1 = curr_day.part_1(data)
+            t_1 = datetime.now().microsecond
+            sol_2 = curr_day.part_2(data)
+            t_2 = datetime.now().microsecond
             # display solution
-            print(f"Part 1: {sol_1}")
-            print(f"Part 2: {sol_2}")
+            print(f"Part 1: {sol_1}, Elapsed time: {t_1 - t_0} microseconds")
+            print(f"Part 2: {sol_2}, Elapsed time: {t_2 - t_1} microseconds")
         except (ModuleNotFoundError, FileNotFoundError):
             print(f"Day {i} data file not found.\n")
             break
