@@ -2,11 +2,11 @@ import argparse
 import importlib
 import os
 
-YEARS = ["2023", "2025"]
+YEARS = ["2023", "2025", "2026"]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Advent of Code")
-    _ = parser.add_argument("-y", "--year", default="2025", type=str, help="Year")
+    _ = parser.add_argument("-y", "--year", default="2026", type=str, help="Year")
     args = parser.parse_args()
     year = args.year
 
