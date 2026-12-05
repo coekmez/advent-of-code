@@ -15,8 +15,5 @@ def part_1(data: list[str]) -> int:
     return math.prod(list(get_sorted_counts(data).keys())[-3:])
 
 def part_2(data: list[str]) -> int:
-    
-    return math.prod(list(get_sorted_counts(data).keys())[:3])
 
-def solve(data: list[str]) -> tuple[int, int]:
-    return part_1(data), part_2(data)
+    return math.prod(list(get_sorted_counts(data).keys())[:3])

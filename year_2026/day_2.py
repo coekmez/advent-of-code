@@ -27,7 +27,3 @@ def part_2(data: list[str]) -> int:
     formatted_data.sort(key=lambda x: optimal_ordering.index(x))
 
     return calculate_distance(formatted_data)
-
-
-def solve(data) -> tuple[int, int]:
-    return part_1(data), part_2(data)
