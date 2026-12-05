@@ -21,16 +21,23 @@ if __name__ == "__main__":
             root_path = f"year_{year}/dataset"
             with open(os.path.join(root_path, f"day_{i}.txt"), "r") as f:
                 data = f.read().splitlines()
-            # solve
+            # solve and displays solution
             print(f"Results for Day {i}")
+            # part 1
             t_0 = datetime.now().microsecond
             sol_1 = curr_day.part_1(data)
-            t_1 = datetime.now().microsecond
+            t = datetime.now().microsecond
+            print(f"Part 1: {sol_1}, Elapsed time: {t - t_0} microseconds")
+
+            # part 1
+            t_0 = datetime.now().microsecond
             sol_2 = curr_day.part_2(data)
-            t_2 = datetime.now().microsecond
-            # display solution
-            print(f"Part 1: {sol_1}, Elapsed time: {t_1 - t_0} microseconds")
-            print(f"Part 2: {sol_2}, Elapsed time: {t_2 - t_1} microseconds")
+            t = datetime.now().microsecond
+            print(f"Part 2: {sol_2}, Elapsed time: {t - t_0} microseconds")
+
+        except AttributeError:
+            print(f"Day {i} is not complete yet! \n")
         except (ModuleNotFoundError, FileNotFoundError):
             print(f"Day {i} data file not found.\n")
             break
+
